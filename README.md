@@ -5,7 +5,7 @@ This is the front end of a three-person Deep Dive 25 team project; the API it wa
 against belonged to the team and is offline today, so the site runs on sample data that
 ships with the repo (see [Demo mode](#demo-mode)).
 
-**Live demo:** https://exclusive-store-noura.vercel.app *(placeholder - replaced after the first deploy)*
+**Live demo:** https://exclusive-store-delta.vercel.app
 
 ## What is in here
 
