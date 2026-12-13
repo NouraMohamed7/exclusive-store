@@ -15,6 +15,7 @@ const ProductsOfCategory = () => {
     if (categoryId) {
       getProductsOfCategory(categoryId);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryId]);
 
   return (

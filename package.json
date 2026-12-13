@@ -1,7 +1,7 @@
 {
-  "name": "ecommerce",
+  "name": "exclusive-store",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,6 @@
   "dependencies": {
     "axios": "^1.11.0",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1",
     "framer-motion": "^12.23.12",
     "lottie-react": "^2.4.1",
     "react": "^19.1.1",
@@ -34,5 +33,6 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "vite": "^7.1.2"
-  }
+  },
+  "description": "Online store front end (React + Vite) - Deep Dive 25 team project"
 }

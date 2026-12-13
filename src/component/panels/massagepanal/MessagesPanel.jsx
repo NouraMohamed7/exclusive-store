@@ -23,6 +23,7 @@ const MessagesPanel = () => {
 
   useEffect(() => {
     fetchMessages();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleDelete = async (id) => {
@@ -34,6 +35,7 @@ const MessagesPanel = () => {
       fetchMessages();
     } catch (error) {
       console.error("Error deleting message:", error);
+      alert(error?.message || "Failed to delete message");
     }
   };
 

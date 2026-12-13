@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
@@ -18,7 +19,7 @@ export const CartContextProvider = ({ children }) => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
-  const addToCart = (id) => {
+  const addToCart = (id, amount = 1) => {
     const product = products.find((p) => p._id === id);
     if (!product) return;
 
@@ -31,16 +32,18 @@ export const CartContextProvider = ({ children }) => {
       return;
     }
 
+    const addQty = Math.min(amount, availableStock);
+
     if (existingItem) {
       const updatedCart = cart.map((item) =>
-        item._id === id ? { ...item, amount: item.amount + 1 } : item
+        item._id === id ? { ...item, amount: item.amount + addQty } : item
       );
       setCart(updatedCart);
       toast.success(
         `add ${product?.name ? product.name.split(" ").slice(0, 2).join(" ") : ""}`
       );
     } else {
-      setCart([...cart, { ...product, amount: 1 }]);
+      setCart([...cart, { ...product, amount: addQty }]);
       Swal.fire({
         title: `${
           product?.name ? product.name.split(" ").slice(0, 2).join(" ") : ""

@@ -37,7 +37,7 @@ const UsersPanel = () => {
       fetchUsers(pagination.currentPage);
     } catch (error) {
       console.error(error);
-      alert("Failed to change role");
+      alert(error?.message || "Failed to change role");
     }
   };
 
@@ -49,12 +49,13 @@ const UsersPanel = () => {
       fetchUsers(pagination.currentPage);
     } catch (error) {
       console.error(error);
-      alert("Failed to delete user");
+      alert(error?.message || "Failed to delete user");
     }
   };
 
   useEffect(() => {
     fetchUsers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

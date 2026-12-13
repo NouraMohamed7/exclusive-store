@@ -3,6 +3,7 @@ import "./signup.css";
 import signup_img from "./../../assets/images/register.jpg";
 import { Link, useLocation } from "react-router-dom";
 import Register from "./../../Apis/Register";
+import { DEMO_MODE } from "../../config";
 
 export default function Signup() {
   const nameRef = useRef();
@@ -11,11 +12,9 @@ export default function Signup() {
   const emailRef = useRef();
   const passwordRef = useRef();
   const location = useLocation();
- 
-
-
 
   const [errors, setErrors] = useState({});
+  const [notice, setNotice] = useState("");
 
   const validate = (data) => {
     const newErrors = {};
@@ -25,12 +24,13 @@ export default function Signup() {
     if (!data.email.includes("@")) newErrors.email = "Email is invalid";
     if (data.password.length < 6)
       newErrors.password = "Password must be at least 6 characters";
-      
+
     return newErrors;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setNotice("");
 
     const userData = {
       name: nameRef.current.value,
@@ -40,18 +40,20 @@ export default function Signup() {
       password: passwordRef.current.value,
     };
 
-    console.log(userData)
-
     const validationErrors = validate(userData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
-      console.log("User Data before API:", userData);
-
       const response = await Register(userData);
 
+      if (response?.demo) {
+        setNotice(
+          "Demo mode: no account was created and nothing was sent anywhere. Use one of the demo logins on the Login page."
+        );
+        return;
+      }
+
       if (response) {
-        console.log("API Response:", response);
         alert("Registered successfully!");
         nameRef.current.value = "";
         genderRef.current.value = "";
@@ -95,11 +97,7 @@ export default function Signup() {
               <input type="text" placeholder="Address" ref={addressRef} />
               {errors.address && <p className="error">{errors.address}</p>}
 
-              <input
-                type="email"
-                placeholder="Email or Phone Number"
-                ref={emailRef}
-              />
+              <input type="email" placeholder="Email" ref={emailRef} />
               {errors.email && <p className="error">{errors.email}</p>}
 
               <input type="password" placeholder="Password" ref={passwordRef} />
@@ -108,9 +106,18 @@ export default function Signup() {
               <button type="submit" className="createAccount">
                 Create Account
               </button>
-              <Link to="/reemail" className="login-link">
-                resend
-              </Link>
+
+              {DEMO_MODE && (
+                <p className="signup-demo-note">
+                  Demo mode: registration is off while the team API is offline.
+                </p>
+              )}
+
+              {notice && (
+                <p className="signup-demo-note" role="status">
+                  {notice}
+                </p>
+              )}
 
               <p className="login-text">
                 Already have an account?!

@@ -1,6 +1,10 @@
+import { API_BASE_URL, DEMO_MODE } from "../config";
+
 export default async function CreateNewUser(data) {
+    if (DEMO_MODE) return { demo: true };
+
     try {
-        const req = await fetch('https://backend-gules-six-47.vercel.app/api/users/register', {
+        const req = await fetch(`${API_BASE_URL}/users/register`, {
             method: 'POST',
             body: JSON.stringify(data),
             headers: { "Content-Type": "application/json" }
@@ -9,9 +13,7 @@ export default async function CreateNewUser(data) {
         if (!req.ok) {
             throw new Error(`Error: ${req.status}`);
         }
-        const responseData = await req.json();
-        console.log("Response:", responseData);
-        return responseData;
+        return await req.json();
     } catch (error) {
         console.error("Request failed:", error.message);
         return null;

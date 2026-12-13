@@ -208,3 +208,12 @@ button.google_register:hover {
         padding: 20px;
     }
 }
+/* Added with the demo rebuild */
+.signup-demo-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #6b4b00;
+  background: #fff4e5;
+  border-left: 3px solid #db4444;
+  padding: 8px 10px;
+}

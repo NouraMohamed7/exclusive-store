@@ -1,8 +1,14 @@
 import axios from "axios";
-
-const API_BASE_URL = "https://backend-gules-six-47.vercel.app/api";
+import { API_BASE_URL, DEMO_MODE } from "../config";
+import { getDemoProductById } from "../data/demoData";
 
 export const getProductById = async (token, productId) => {
+    if (DEMO_MODE) {
+        const product = getDemoProductById(productId);
+        if (!product) throw { message: "Product not found" };
+        return product;
+    }
+
     try {
         const response = await axios.get(`${API_BASE_URL}/products/${productId}`, {
             headers: { Authorization: `Bearer ${token}` },

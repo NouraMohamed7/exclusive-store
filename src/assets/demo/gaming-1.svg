@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Gamepad Elite Controller - sample image">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a1620"/>
+      <stop offset="100%" stop-color="#c0455c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <circle cx="480" cy="120" r="120" fill="white" opacity="0.06"/>
+  <circle cx="120" cy="470" r="150" fill="white" opacity="0.05"/>
+  <rect x="186" y="252" width="228" height="116" rx="50" fill="none" stroke="white" stroke-width="12"/><circle cx="248" cy="310" r="20" fill="none" stroke="white" stroke-width="10"/><circle cx="352" cy="296" r="12" fill="white" opacity="0.85"/><circle cx="378" cy="322" r="12" fill="white" opacity="0.85"/>
+  <text x="300" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="white" opacity="0.9">Gamepad Elite Controller</text>
+  <text x="300" y="540" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="white" opacity="0.6">sample image</text>
+</svg>

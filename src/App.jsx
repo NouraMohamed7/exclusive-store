@@ -1,25 +1,24 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { lazy, Suspense } from "react";
-const Layout =lazy(()=>import("./layout/Layout"))
-const Home =lazy(()=>import("./component/home/Home"))
-const Cart=lazy(()=>import("./component/cart/Cart"))
-const About = lazy(() =>import("./component/about/About"));
-const Contact =lazy(()=>import("./component/contact/Contact"))
-const SignUp =lazy(()=>import("./component/signup/Signup"))
-const Wishlist =lazy(()=>import("./component/wishlist/Wishlist"))
-const Login =lazy(()=>import("./component/login/login"))
-const ProductsOfCategory =lazy(()=>import("./component/productsOfCategory/ProductsOfCategory"))
+const Layout = lazy(() => import("./Layout/Layout"));
+const Home = lazy(() => import("./component/home/Home"));
+const Cart = lazy(() => import("./component/cart/Cart"));
+const About = lazy(() => import("./component/about/About"));
+const Contact = lazy(() => import("./component/contact/Contact"));
+const SignUp = lazy(() => import("./component/signup/Signup"));
+const Wishlist = lazy(() => import("./component/wishlist/Wishlist"));
+const Login = lazy(() => import("./component/login/login"));
+const ProductsOfCategory = lazy(() => import("./component/productsOfCategory/ProductsOfCategory"));
+const Checkout = lazy(() => import("./component/checkout/checkout"));
+const Account = lazy(() => import("./component/account/account"));
+const Products = lazy(() => import("./component/products/Products"));
+const ProductDetails = lazy(() => import("./component/ProductDetails/ProductDetails"));
+const AdminDashboard = lazy(() => import("./component/adminDashboard/AdminDashboard"));
 import NotFound from "./component/error404/notfound";
-import Checkout from "./component/checkout/checkout";
-const Account =lazy(()=>import("./component/account/account"))
-const Products =lazy(()=>import("./component/products/Products"))
-const ProductDetails=lazy(()=>import("./component/ProductDetails/ProductDetails"))
-const AdminDashboard=lazy(()=>import("./component/adminDashboard/AdminDashboard"))
+import AdminRoute from "./component/adminDashboard/AdminRoute";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Resend from "./component/Resend";
 import LottiHandeler from "./common/lottihandeler/LottiHandeler";
-
 
 const App = () => {
   const router = createBrowserRouter([
@@ -87,7 +86,14 @@ const App = () => {
             </Suspense>
           ),
         },
-        { path: "checkout", element: <Checkout /> },
+        {
+          path: "checkout",
+          element: (
+            <Suspense fallback={<LottiHandeler ststue="comp" />}>
+              <Checkout />
+            </Suspense>
+          ),
+        },
         {
           path: "products",
           element: (
@@ -104,7 +110,14 @@ const App = () => {
             </Suspense>
           ),
         },
-        { path: "account", element: <Account /> },
+        {
+          path: "account",
+          element: (
+            <Suspense fallback={<LottiHandeler ststue="comp" />}>
+              <Account />
+            </Suspense>
+          ),
+        },
         {
           path: "product/:id",
           element: (
@@ -113,8 +126,16 @@ const App = () => {
             </Suspense>
           ),
         },
-        { path: "admin", element: <AdminDashboard /> },
-        { path: "reemail", element: <Resend /> },
+        {
+          path: "admin",
+          element: (
+            <Suspense fallback={<LottiHandeler ststue="comp" />}>
+              <AdminRoute>
+                <AdminDashboard />
+              </AdminRoute>
+            </Suspense>
+          ),
+        },
         { path: "*", element: <NotFound /> },
       ],
     },

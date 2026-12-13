@@ -344,3 +344,50 @@
     width: 100%;
   }
 }
+
+/* Added with the checkout rebuild */
+.billing input[type="tel"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checkout .summary .product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.checkout .summary .product img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.checkout .summary .product span:first-of-type {
+  flex: 1;
+}
+
+.checkout-demo-note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #666;
+  background: #f7f7f7;
+  border-left: 3px solid #db4444;
+  padding: 8px 12px;
+}
+
+.checkout-empty {
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.checkout-empty .btn-sale {
+  display: inline-block;
+  margin-top: 16px;
+  text-decoration: none;
+}

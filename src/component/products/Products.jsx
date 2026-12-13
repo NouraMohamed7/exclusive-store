@@ -7,29 +7,15 @@ import { CartContext } from "../../context/CartContext";
 
 const Products = () => {
   const location = useLocation();
-  const { products, handelSortingData, sort } = useContext(ProductsContext);
-  const { cartTitles } = useContext(CartContext);
+  const { products, handelSortingData, sort, loading } = useContext(ProductsContext);
+  const { cart } = useContext(CartContext);
 
-  const isLoading = !products || products.length === 0;
+  const isLoading = loading || !products || products.length === 0;
 
-  const productsFullInfo = products?.map((pro) => {
-    let findedObjectWithAmount = cartTitles?.find(
-      (el) =>
-        Object.keys(el)[0].toLowerCase().trim() ===
-        pro?.name?.toLowerCase().trim()
-    );
-    if (findedObjectWithAmount) {
-      return {
-        ...pro,
-        amount: findedObjectWithAmount[pro.name],
-      };
-    } else {
-      return {
-        ...pro,
-        amount: 0,
-      };
-    }
-  });
+  const productsFullInfo = products.map((pro) => ({
+    ...pro,
+    amount: cart.find((item) => item._id === pro._id)?.amount || 0,
+  }));
 
   // Create 8 fake skeletons
   const skeletonArray = Array.from({ length: 8 });
@@ -61,17 +47,19 @@ const Products = () => {
       </div>
 
       <div className="container-all-products py-3">
-        {isLoading
-          ? skeletonArray.map((_, index) => (
-              <div key={index} className="product-wrapper">
-                <div className="skeleton-card" />
-              </div>
-            ))
-          : productsFullInfo.map((ele, index) => (
-              <div key={index} className="product-wrapper">
-                <Product ele={ele} />
-              </div>
-            ))}
+        {isLoading ? (
+          skeletonArray.map((_, index) => (
+            <div key={index} className="product-wrapper">
+              <div className="skeleton-card" />
+            </div>
+          ))
+        ) : (
+          productsFullInfo.map((ele) => (
+            <div key={ele._id} className="product-wrapper">
+              <Product ele={ele} />
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

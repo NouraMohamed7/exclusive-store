@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./contact.css";
 import CreateContact from "../../Apis/Contact";
 import { useLocation, Link } from "react-router-dom";
+import { FiPhone, FiMail } from "react-icons/fi";
+import { DEMO_MODE } from "../../config";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -30,6 +32,12 @@ export default function Contact() {
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
+      if (DEMO_MODE) {
+        setSuccess(
+          "Demo mode: your message was not sent anywhere. The team's API is offline and this page has no server behind it."
+        );
+        return;
+      }
       setLoading(true);
       try {
         const token = localStorage.getItem("token");
@@ -73,31 +81,31 @@ export default function Contact() {
         <span className="active ">{location.pathname}</span>
       </div>
 
-      <div className="contact-wrapper">
-        <div className="contact-container">
+      <div className="contact-container">
           <div className="left">
             <div className="card">
               <div className="icon-circle">
-                <i className="bi-telephone"></i>
+                <FiPhone />
               </div>
               <div className="card-content">
-                <h4>Call To Us</h4>
-                <p>We are available 24/7, 7 days a week.</p>
-                <p>Phone: +8801611112222</p>
+                <h4>Support</h4>
+                <p>
+                  This is a demo build. There is no support desk and no phone
+                  line behind it, so the form below will not reach anyone.
+                </p>
               </div>
             </div>
 
             <div className="card">
               <div className="icon-circle">
-                <i className="bi-envelope"></i>
+                <FiMail />
               </div>
               <div className="card-content">
-                <h4>Write To Us</h4>
+                <h4>The real project</h4>
                 <p>
-                  Fill out our form and we will contact you within 24 hours.
+                  The contact form is wired to the team&apos;s API, which is
+                  offline right now. The code for both sides is on GitHub.
                 </p>
-                <p>Email: customer@exclusive.com</p>
-                <p>Support: support@exclusive.com</p>
               </div>
             </div>
           </div>
@@ -145,7 +153,6 @@ export default function Contact() {
               </form>
             </div>
           </div>
-        </div>
       </div>
     </div>
   );

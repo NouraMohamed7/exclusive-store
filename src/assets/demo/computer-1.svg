@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Nimbus 14 Ultrabook - sample image">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12303a"/>
+      <stop offset="100%" stop-color="#2f8f9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <circle cx="480" cy="120" r="120" fill="white" opacity="0.06"/>
+  <circle cx="120" cy="470" r="150" fill="white" opacity="0.05"/>
+  <rect x="170" y="205" width="260" height="165" rx="14" fill="none" stroke="white" stroke-width="12"/><rect x="150" y="380" width="300" height="18" rx="9" fill="white" opacity="0.85"/><rect x="196" y="228" width="208" height="119" rx="6" fill="none" stroke="white" stroke-width="6" opacity="0.5"/>
+  <text x="300" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="white" opacity="0.9">Nimbus 14 Ultrabook</text>
+  <text x="300" y="540" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="white" opacity="0.6">sample image</text>
+</svg>

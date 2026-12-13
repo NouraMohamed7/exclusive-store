@@ -232,3 +232,21 @@
     font-size: 20px;
   }
 }
+/* Added with the demo rebuild */
+.demo-note {
+  background: #fff4e5;
+  border-left: 4px solid #db4444;
+  padding: 18px 22px;
+  border-radius: 6px;
+}
+
+.demo-note h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.demo-note p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}

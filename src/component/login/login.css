@@ -107,3 +107,42 @@ input{
     width: 100%;
   }
 }
+/* Added with the demo rebuild */
+.login-notice {
+  background: #fff4e5;
+  border-left: 3px solid #db4444;
+  padding: 8px 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.demo-accounts {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #f6f6f6;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.demo-accounts ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.demo-accounts code {
+  background: #fff;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.demo-accounts b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.demo-accounts p {
+  font-size: 12px;
+  margin: 0 0 4px;
+}

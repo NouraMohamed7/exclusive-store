@@ -4,6 +4,7 @@ import UsersPanel from "./../panels/userpanal/UserPanel";
 import CategoriesPanel from "./../panels/catpanal/CategoriesPanel";
 import MessagesPanel from "./../panels/massagepanal/MessagesPanel";
 import "./adminDashboard.css";
+import { DEMO_MODE } from "../../config";
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("products");
@@ -11,6 +12,15 @@ const AdminDashboard = () => {
   return (
     <div className="container my-5">
       <h2 className="mb-4">Admin Dashboard</h2>
+
+      {DEMO_MODE && (
+        <div className="alert alert-warning" role="status">
+          <b>Demo admin panel, read-only.</b> The tables below are sample data
+          that ships with the front end. The team's API is offline, so adding,
+          editing or deleting anything is disabled and nothing is saved.
+        </div>
+      )}
+
       <ul className="nav nav-tabs">
         <li className="nav-item">
           <button

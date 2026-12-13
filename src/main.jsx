@@ -3,8 +3,6 @@ import "./index.css";
 import App from "./App.jsx";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.min.js";
-import "bootstrap/dist/css/bootstrap.min.css";
-
 
 import { WishListContextProvider } from "./context/WishListContext.jsx";
 import { ProductsContextProvider } from "./context/ProductsContext.jsx";
